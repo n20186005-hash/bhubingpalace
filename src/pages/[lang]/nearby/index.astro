@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { guideCopy, guideLocales, places } from '../../../data/nearby';
+import { guideCopy, guideLocales, nearbyPlaces } from '../../../data/nearby';
 
 export function getStaticPaths() {
   return guideLocales.map(lang => ({ params: { lang } }));
@@ -15,7 +15,7 @@ const copy = guideCopy[lang];
     <h1 class="font-display mt-4 text-4xl font-semibold">{copy.nearby}</h1>
     <p class="my-5 max-w-3xl">{copy.intro}</p>
     <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {places.map(place => (
+      {nearbyPlaces.map(place => (
         <li class="overflow-hidden rounded-xl border" style="border-color: var(--border-color); background: var(--bg-secondary);">
           <a class="block" href={`/${lang}/nearby/${place.slug}/`}>
             <img class="aspect-video w-full object-cover" src={`/gallery/nearby/${place.slug}.jpg`} alt={place.name[lang]} loading="lazy" />

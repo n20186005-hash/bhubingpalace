@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { guideCopy, guideLocales, places } from '../../../data/nearby';
+import { guideCopy, guideLocales, nearbyPlaces, photoTipLabels } from '../../../data/nearby';
+import { getNearbyRating } from '../../../data/nearby-ratings';
 
 export function getStaticPaths() {
-  return guideLocales.flatMap(lang => places.map(place => ({
+  return guideLocales.flatMap(lang => nearbyPlaces.map(place => ({
     params: { lang, slug: place.slug },
     props: { place },
   })));
@@ -14,8 +15,12 @@ const { place } = Astro.props;
 const copy = guideCopy[lang];
 const name = place.name[lang];
 const image = `/gallery/nearby/${place.slug}.jpg`;
-const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name.th}, ${place.area}, Chiang Mai, Thailand`)}`;
-const photoSource = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(place.photo)}`;
+const address = place.area.includes('Chiang Mai') ? place.area : `${place.area}, Chiang Mai`;
+const query = encodeURIComponent(`${place.name.th}, ${address}, Thailand`);
+const map = `https://www.google.com/maps/search/?api=1&query=${query}`;
+const mapEmbed = `https://maps.google.com/maps?q=${query}&output=embed`;
+const rating = getNearbyRating(place.slug, lang);
+const photoSource = place.photoUrl || `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(place.photo)}`;
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'TouristAttraction',
@@ -27,7 +32,8 @@ const schema = {
   hasMap: map,
   address: {
     '@type': 'PostalAddress',
-    addressLocality: place.area,
+    streetAddress: address,
+    addressLocality: 'Chiang Mai',
     addressRegion: 'Chiang Mai',
     addressCountry: 'TH',
   },
@@ -46,13 +52,13 @@ const schema = {
     <a class="underline" href={map}>{copy.map}</a>
     <figure class="my-6">
       <img class="max-h-[32rem] w-full rounded-xl object-cover" src={image} alt={name} fetchpriority="high" />
-      <figcaption class="mt-2 text-sm"><a class="underline" href={photoSource}>{copy.photo} · Wikimedia Commons</a></figcaption>
+      <figcaption class="mt-2 text-sm"><a class="underline" href={photoSource}>{copy.photo} · {place.photoUrl ? new URL(place.photoUrl).hostname : 'Wikimedia Commons'}</a></figcaption>
     </figure>
     <section class="my-7 rounded-xl border p-5" style="border-color: var(--border-color); background: var(--bg-secondary);">
       <h2 class="font-display text-2xl font-semibold">{copy.facts}</h2>
       <dl class="my-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
-        <dt class="font-semibold">{copy.operator}</dt><dd lang="th">{place.operator}</dd>
-        <dt class="font-semibold">{copy.district}</dt><dd>{place.area}, Chiang Mai</dd>
+        {place.operator && <><dt class="font-semibold">{copy.operator}</dt><dd lang="th">{place.operator}</dd></>}
+        <dt class="font-semibold">{copy.district}</dt><dd>{address}</dd>
       </dl>
       <a class="underline" href={place.source}>{copy.source}</a>
     </section>
@@ -60,9 +66,26 @@ const schema = {
       <h2 class="font-display text-2xl font-semibold">{copy.travel}</h2>
       <p class="mt-2">{place.transport[lang]}</p>
     </section>
+    {place.photoTip && (
+      <section class="my-7">
+        <h2 class="font-display text-2xl font-semibold">{photoTipLabels[lang]}</h2>
+        <p class="mt-2">{place.photoTip[lang]}</p>
+      </section>
+    )}
     <section class="my-7">
       <h2 class="font-display text-2xl font-semibold">{copy.reviews}</h2>
-      <a class="mt-2 inline-block underline" href={map}>Google Maps</a>
+      {rating && (
+        <p class="mt-3">
+          <strong>{rating.score} / 5 ({new Intl.NumberFormat(lang).format(rating.count)})</strong>
+          <span class="mx-2" aria-hidden="true">·</span>
+          <a class="underline" href={rating.source}>Tripadvisor</a>
+          <span class="mx-2" aria-hidden="true">·</span>
+          <time datetime={rating.checkedOn}>{rating.checkedOn}</time>
+        </p>
+      )}
+      {rating?.note && <p class="mt-2">{rating.note}</p>}
+      <a class="mt-3 inline-block underline" href={map}>Google Maps</a>
+      <iframe class="mt-4 h-72 w-full rounded-xl border-0" title={`${copy.map} · ${name}`} src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </section>
     <a class="underline" href={`/${lang}/nearby/`}>{copy.nearby}</a>
   </main>

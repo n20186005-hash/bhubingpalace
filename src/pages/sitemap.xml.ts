@@ -1,12 +1,12 @@
 import type { APIRoute } from 'astro';
 import { languagesList } from '../i18n/ui';
-import { guideLocales, places } from '../data/nearby';
+import { guideLocales, nearbyPlaces } from '../data/nearby';
 
 export const GET: APIRoute = ({ site }) => {
   const paths = languagesList.map(lang => `/${lang}/`).concat(
     guideLocales.flatMap(lang => [
       `/${lang}/nearby/`,
-      ...places.map(place => `/${lang}/nearby/${place.slug}/`),
+      ...nearbyPlaces.map(place => `/${lang}/nearby/${place.slug}/`),
     ]),
   );
   const urls = paths.map(path => `  <url><loc>${new URL(path, site).href}</loc></url>`).join('\n');

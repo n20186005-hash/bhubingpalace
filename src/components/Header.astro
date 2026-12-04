@@ -1,4 +1,6 @@
 ---
+import { nearbyLink } from "../data/nearby";
+const { availableLocales } = Astro.props;
 import { getI18n, languagesList, languages } from '../i18n/ui';
 
 const { lang, t, messages } = getI18n(Astro.url);
@@ -25,6 +27,7 @@ const switchTo = (l: string) => (pageSeg ? `/${l}/${pageSeg}/` : `/${l}/`);
       <a href={`/${lang}/#reviews`} class="hover:opacity-70" set:html={h.reviews}></a>
       <a href={`/${lang}/#faq`} class="hover:opacity-70" set:html={h.faq}></a>
       <a href={`/${lang}/#map`} class="hover:opacity-70" set:html={h.map}></a>
+      {nearbyLink[lang] && (<a href={`/${lang}/nearby/`} class="hover:opacity-70">{nearbyLink[lang]}</a>)}
     </nav>
 
     <div class="flex items-center gap-2 sm:gap-3">
@@ -38,7 +41,7 @@ const switchTo = (l: string) => (pageSeg ? `/${l}/${pageSeg}/` : `/${l}/`);
           <span set:html={languages[lang]}></span> ▾
         </button>
         <div class="hidden absolute right-0 mt-2 w-40 rounded-xl border bg-[var(--card-bg)] shadow-lg overflow-hidden" style="border-color: var(--border-color);" data-lang-dropdown>
-          {languagesList.map((l) => (
+          {languagesList.filter(l => !availableLocales || availableLocales.includes(l)).map((l) => (
             <a href={switchTo(l)} class="block px-4 py-2 text-sm hover:bg-white/10" style="color: var(--text-primary);">
               {languages[l]}
             </a>
@@ -64,12 +67,13 @@ const switchTo = (l: string) => (pageSeg ? `/${l}/${pageSeg}/` : `/${l}/`);
       <a href={`/${lang}/#reviews`} class="rounded-lg px-3 py-2 border hover:opacity-80" style="border-color: var(--border-color);" set:html={h.reviews}></a>
       <a href={`/${lang}/#faq`} class="rounded-lg px-3 py-2 border hover:opacity-80" style="border-color: var(--border-color);" set:html={h.faq}></a>
       <a href={`/${lang}/#map`} class="rounded-lg px-3 py-2 border hover:opacity-80" style="border-color: var(--border-color);" set:html={h.map}></a>
+      {nearbyLink[lang] && (<a href={`/${lang}/nearby/`} class="rounded-lg px-3 py-2 border hover:opacity-80" style="border-color: var(--border-color);">{nearbyLink[lang]}</a>)}
     </nav>
 
     <div class="mt-4 pt-4 border-t" style="border-color: var(--border-color);">
       <p class="text-xs uppercase tracking-[0.18em] mb-3" style="color: var(--text-muted);">{common.changeLanguage}</p>
       <div class="grid grid-cols-2 gap-2">
-        {languagesList.map((l) => (
+        {languagesList.filter(l => !availableLocales || availableLocales.includes(l)).map((l) => (
           <a href={switchTo(l)} class="rounded-lg px-3 py-2 text-sm border hover:opacity-80" style="border-color: var(--border-color); color: var(--text-primary);">
             {languages[l]}
           </a>

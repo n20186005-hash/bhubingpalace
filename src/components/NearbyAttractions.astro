@@ -1,0 +1,26 @@
+---
+import { guideCopy, nearbyPlaces, type GuideLocale } from '../data/nearby';
+
+interface Props { lang: GuideLocale }
+const { lang } = Astro.props;
+const copy = guideCopy[lang];
+const featuredSlugs = ['wat-phra-that-doi-suthep', 'doi-pui-hmong-village', 'mae-sa-waterfall', 'wat-chedi-luang'];
+const featured = featuredSlugs.flatMap(slug => nearbyPlaces.filter(place => place.slug === slug));
+---
+<section id="nearby" class="section-padding" style="background: var(--bg-secondary);">
+  <div class="mx-auto max-w-6xl px-4">
+    <h2 class="font-display text-3xl font-semibold sm:text-4xl" style="color: var(--text-primary);">{copy.nearby}</h2>
+    <p class="my-4 max-w-3xl" style="color: var(--text-secondary);">{copy.intro}</p>
+    <ul class="my-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {featured.map(place => (
+        <li>
+          <a class="block overflow-hidden rounded-xl border" style="border-color: var(--border-color);" href={`/${lang}/nearby/${place.slug}/`}>
+            <img class="aspect-video w-full object-cover" src={`/gallery/nearby/${place.slug}.jpg`} alt={place.name[lang]} loading="lazy" />
+            <span class="block p-4 font-semibold underline">{place.name[lang]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="font-semibold underline" href={`/${lang}/nearby/`}>{copy.nearby} →</a>
+  </div>
+</section>

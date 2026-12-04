@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SectionNav from '../../components/SectionNav.astro';
+import NearbyAttractions from '../../components/NearbyAttractions.astro';
+import { hasNearbyGuides } from '../../data/nearby';
 import Hero from '../../components/Hero.astro';
 import QuickFactsDashboard from '../../components/QuickFactsDashboard.astro';
 import ComplianceGuide from '../../components/ComplianceGuide.astro';
@@ -86,6 +88,7 @@ const faqLd = (() => {
   <ComplianceGuide />
   <Lodging />
   <MapEmbed />
+  {hasNearbyGuides(lang) && <NearbyAttractions lang={lang} />}
   <Downloads />
   <FAQ />
   <OutdoorMuseum />

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { guideCopy, guideLocales, nearbyPlaces, photoTipLabels } from '../../../data/nearby';
+import { getNearbyDetails, marketManagement, sectionCopy } from '../../../data/nearby-sections';
 import { getNearbyRating } from '../../../data/nearby-ratings';
 
 export function getStaticPaths() {
@@ -13,6 +14,10 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const { place } = Astro.props;
 const copy = guideCopy[lang];
+const sections = sectionCopy[lang];
+const details = getNearbyDetails(place.slug, lang);
+const market = marketManagement[place.slug];
+const operator = market?.operator || place.operator;
 const name = place.name[lang];
 const image = `/gallery/nearby/${place.slug}.jpg`;
 const address = place.area.includes('Chiang Mai') ? place.area : `${place.area}, Chiang Mai`;
@@ -54,24 +59,44 @@ const schema = {
       <img class="max-h-[32rem] w-full rounded-xl object-cover" src={image} alt={name} fetchpriority="high" />
       <figcaption class="mt-2 text-sm"><a class="underline" href={photoSource}>{copy.photo} · {place.photoUrl ? new URL(place.photoUrl).hostname : 'Wikimedia Commons'}</a></figcaption>
     </figure>
+    <section class="my-7 rounded-xl border p-5" aria-labelledby="nearby-about" style="border-color: var(--border-color); background: var(--bg-secondary);">
+      <h2 id="nearby-about" class="font-display text-2xl font-semibold">{sections.about} · {name}</h2>
+      {operator && (
+        <p class="mt-3">
+          <strong>{copy.operator}</strong>
+          <span class="mx-2" aria-hidden="true">·</span>
+          {market ? <a class="underline" href={market.source} lang="th">{operator}</a> : <span lang="th">{operator}</span>}
+        </p>
+      )}
+      <h3 class="mt-4 font-semibold">{sections.history}</h3>
+      <p class="mt-2">{details.history}</p>
+    </section>
     <section class="my-7 rounded-xl border p-5" style="border-color: var(--border-color); background: var(--bg-secondary);">
       <h2 class="font-display text-2xl font-semibold">{copy.facts}</h2>
       <dl class="my-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
-        {place.operator && <><dt class="font-semibold">{copy.operator}</dt><dd lang="th">{place.operator}</dd></>}
         <dt class="font-semibold">{copy.district}</dt><dd>{address}</dd>
       </dl>
       <a class="underline" href={place.source}>{copy.source}</a>
     </section>
-    <section class="my-7">
+    <section id="features" class="my-7">
+      <h2 class="font-display text-2xl font-semibold">{sections.features}</h2>
+      <p class="mt-2">{details.features}</p>
+    </section>
+    <section id="walking-route" class="my-7">
+      <h2 class="font-display text-2xl font-semibold">{sections.route}</h2>
+      <ol class="mt-2 list-decimal space-y-2 pl-6">
+        {details.steps.map(step => <li>{step}</li>)}
+      </ol>
+    </section>
+    <section id="getting-there" class="my-7">
       <h2 class="font-display text-2xl font-semibold">{copy.travel}</h2>
       <p class="mt-2">{place.transport[lang]}</p>
     </section>
-    {place.photoTip && (
-      <section class="my-7">
-        <h2 class="font-display text-2xl font-semibold">{photoTipLabels[lang]}</h2>
-        <p class="mt-2">{place.photoTip[lang]}</p>
-      </section>
-    )}
+    <section id="photos" class="my-7">
+      <h2 class="font-display text-2xl font-semibold">{photoTipLabels[lang]}</h2>
+      <p class="mt-2">{details.photo}</p>
+      {place.photoTip && place.photoTip[lang] !== details.photo && <p class="mt-2">{place.photoTip[lang]}</p>}
+    </section>
     <section class="my-7">
       <h2 class="font-display text-2xl font-semibold">{copy.reviews}</h2>
       {rating && (
@@ -86,6 +111,31 @@ const schema = {
       {rating?.note && <p class="mt-2">{rating.note}</p>}
       <a class="mt-3 inline-block underline" href={map}>Google Maps</a>
       <iframe class="mt-4 h-72 w-full rounded-xl border-0" title={`${copy.map} · ${name}`} src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+    <section class="my-7" aria-labelledby="nearby-faq">
+      <h2 id="nearby-faq" class="font-display text-2xl font-semibold">{sections.faq}</h2>
+      <div class="mt-3 space-y-2">
+        <details class="rounded-lg border p-3">
+          <summary class="cursor-pointer font-semibold">{sections.questions[0]}</summary>
+          <p class="mt-2">{details.steps[0]} · <a class="underline" href="#walking-route">{sections.route}</a></p>
+        </details>
+        <details class="rounded-lg border p-3">
+          <summary class="cursor-pointer font-semibold">{sections.questions[1]}</summary>
+          <p class="mt-2">{details.features}</p>
+        </details>
+        <details class="rounded-lg border p-3">
+          <summary class="cursor-pointer font-semibold">{sections.questions[2]}</summary>
+          <p class="mt-2">{details.photo}</p>
+        </details>
+        <details class="rounded-lg border p-3">
+          <summary class="cursor-pointer font-semibold">{sections.questions[3]}</summary>
+          <p class="mt-2">{address} · <a class="underline" href={map}>{copy.map}</a></p>
+        </details>
+        <details class="rounded-lg border p-3">
+          <summary class="cursor-pointer font-semibold">{sections.questions[4]}</summary>
+          <p class="mt-2"><a class="underline" href={place.source}>{copy.source}</a></p>
+        </details>
+      </div>
     </section>
     <a class="underline" href={`/${lang}/nearby/`}>{copy.nearby}</a>
   </main>

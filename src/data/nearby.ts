@@ -1,7 +1,7 @@
 import places from './nearby.json';
 
 export const guideLocales = ['th', 'en', 'zh', 'ja', 'ko', 'my', 'shn'] as const;
-type GuideLocale = typeof guideLocales[number];
+export type GuideLocale = typeof guideLocales[number];
 type Localized = Record<GuideLocale, string>;
 
 export interface NearbyPlace {
@@ -76,3 +76,7 @@ export const photoTipLabels: Localized = {
   th: 'จุดถ่ายภาพ', en: 'Photo spot', zh: '拍照机位', ja: '撮影スポット', ko: '사진 촬영 장소',
   my: 'ဓာတ်ပုံရိုက်ရန်နေရာ', shn: 'တီႈထႆႇၶႅပ်းႁၢင်ႈ',
 };
+
+export function hasNearbyGuides(lang: string): lang is GuideLocale {
+  return guideLocales.some(locale => locale === lang);
+}

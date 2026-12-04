@@ -1,8 +1,7 @@
 import records from './nearby-details.json';
 import type { GuideLocale } from './nearby';
 
-type Detail = [history: string, features: string, first: string, second: string, third: string, photo: string];
-const details = records as Record<string, Record<GuideLocale, Detail>>;
+const details: Record<string, Record<GuideLocale, string[]>> = records;
 
 export const sectionCopy: Record<GuideLocale, {
   about: string; history: string; features: string; route: string; faq: string;
@@ -55,5 +54,8 @@ export const marketManagement: Record<string, { operator: string; source: string
 
 export function getNearbyDetails(slug: string, lang: GuideLocale) {
   const [history, features, first, second, third, photo] = details[slug][lang];
+  if (!history || !features || !first || !second || !third || !photo) {
+    throw new Error(`Incomplete nearby guide: ${slug}/${lang}`);
+  }
   return { history, features, steps: [first, second, third], photo };
 }

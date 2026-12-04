@@ -10,6 +10,8 @@ interface Props {
   title: string;
   description: string;
   path?: string;
+  image?: string;
+  availableLocales?: readonly string[];
   /**
    * Utility and legal pages (privacy, terms, cookie settings) were ranking
    * above real content in Search Console, so they are excluded from the index
@@ -18,7 +20,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description, path = '', noindex = false } = Astro.props;
+const { title, description, path = '', noindex = false, image, availableLocales } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const htmlLang = htmlLangAttr(lang);
 const alts = buildAlternates(path);
@@ -28,7 +30,7 @@ const attractionName = messages.header?.siteName ?? messages.footer?.siteName ??
 
 const mapsShareUrl = 'https://maps.app.goo.gl/n4pFykP5ncS7gfcE9';
 const tourismThailandUrl = 'https://www.tourismthailand.org/';
-const heroImage = 'https://bhubingpalace.com/gallery/bhubing-palace-thailand-1.jpg';
+const heroImage = new URL(image ?? '/gallery/bhubing-palace-thailand-1.jpg', siteConfig.baseUrl).href;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -177,15 +179,9 @@ const webPageLd = {
         : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
     />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="zh" href={alts.zh} />
-    <link rel="alternate" hreflang="en" href={alts.en} />
-    <link rel="alternate" hreflang="my" href={alts.my} />
-    <link rel="alternate" hreflang="shn" href={alts.shn} />
-    <link rel="alternate" hreflang="mnw" href={alts.mnw} />
-    <link rel="alternate" hreflang="ja" href={alts.ja} />
-    <link rel="alternate" hreflang="ko" href={alts.ko} />
-    <link rel="alternate" hreflang="th" href={alts.th} />
-    <link rel="alternate" hreflang="x-default" href={alts.xDefault} />
+    {Object.entries(alts).filter(([locale]) => locale === 'xDefault' || !availableLocales || availableLocales.includes(locale)).map(([locale, href]) => (
+      <link rel="alternate" hreflang={locale === 'xDefault' ? 'x-default' : locale} href={href} />
+    ))}
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -194,14 +190,14 @@ const webPageLd = {
     <meta property="og:site_name" content={attractionName} />
     <meta property="og:locale" content={ogLocale[lang] ?? lang} />
     <meta property="og:image" content={heroImage} />
-    <meta property="og:image:alt" content={`${attractionName} in Chiang Mai`} />
+    <meta property="og:image:alt" content={image ? title : `${attractionName} in Chiang Mai`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={heroImage} />
-    <meta name="twitter:image:alt" content={`${attractionName} in Chiang Mai`} />
+    <meta name="twitter:image:alt" content={image ? title : `${attractionName} in Chiang Mai`} />
 
     <!-- PWA -->
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -217,11 +213,11 @@ const webPageLd = {
     <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXX" />
     <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script>
 
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)}></script>
+    {!availableLocales && (<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)}></script>)}
     <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteLd)}></script>
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(placeLd)}></script>
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(webPageLd)}></script>
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbLd)}></script>
+    {!availableLocales && (<script type="application/ld+json" is:inline set:html={JSON.stringify(placeLd)}></script>)}
+    {!availableLocales && (<script type="application/ld+json" is:inline set:html={JSON.stringify(webPageLd)}></script>)}
+    {!availableLocales && (<script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbLd)}></script>)}
 
     <script is:inline>
       (function () {
@@ -237,7 +233,7 @@ const webPageLd = {
     <slot name="head" />
   </head>
   <body class="min-h-screen">
-    <Header />
+    <Header availableLocales={availableLocales} />
     <NoticeBanner />
     <main>
       <slot />

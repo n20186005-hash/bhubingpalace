@@ -1,0 +1,200 @@
+[
+  {
+    "slug": "wat-phra-that-doi-suthep",
+    "name": {
+      "en": "Wat Phra That Doi Suthep",
+      "th": "วัดพระธาตุดอยสุเทพราชวรวิหาร",
+      "zh": "素贴山双龙寺"
+    },
+    "area": "Suthep",
+    "operator": "วัดพระธาตุดอยสุเทพราชวรวิหาร",
+    "visit": {
+      "en": "Follow the naga stairway from the mountain road to the temple terrace. Circle the gilded chedi and look out across the Chiang Mai basin from the outer terrace.",
+      "th": "ขึ้นบันไดนาคจากถนนขึ้นดอยไปยังลานวัด เดินชมพระเจดีย์สีทองก่อนออกไปชมแอ่งเมืองเชียงใหม่จากระเบียงด้านนอก",
+      "zh": "从山路入口沿双龙阶梯上到寺院平台，绕行金色佛塔，再到外围观景台俯瞰清迈盆地。"
+    },
+    "transport": {
+      "en": "Take a red songthaew from the zoo area or arrange a round trip from the city. There is an alternative lift route from the road.",
+      "th": "ขึ้นรถแดงบริเวณสวนสัตว์หรือเหมารถไปกลับจากตัวเมือง จากถนนมีทางขึ้นด้วยรถรางไฟฟ้าอีกทาง",
+      "zh": "可在动物园一带乘红色双条车，也可从市区包往返车。山路入口有电动缆车可替代长阶梯。"
+    },
+    "source": "https://www.tourismthailand.org/Destinations/Provinces/Chiang-Mai/101",
+    "photo": "Wat_Phra_That_Doi_Suthep_-_Chiang_Mai.jpg"
+  },
+  {
+    "slug": "wat-pha-lat",
+    "name": {
+      "en": "Wat Pha Lat",
+      "th": "วัดผาลาด",
+      "zh": "帕拉特寺"
+    },
+    "area": "Suthep",
+    "operator": "วัดผาลาด",
+    "visit": {
+      "en": "Stone figures, shaded stairways and a stream divide this forest temple into small terraces. Stop on the public paths to see the buildings set into the slope.",
+      "th": "รูปสลักหิน บันไดร่มไม้ และลำธารแบ่งพื้นที่วัดป่าเป็นลานเล็ก ๆ เดินตามทางที่เปิดให้เข้าชมเพื่อดูอาคารที่ตั้งลดหลั่นตามไหล่เขา",
+      "zh": "石像、树荫下的阶梯和溪流把这座林间寺院分成几层。沿开放步道走一圈，可以看清建筑如何顺着山势布置。"
+    },
+    "transport": {
+      "en": "Reach the temple by road from Highway 1004 or start the uphill Monk’s Trail behind Chiang Mai University. The walking trail has uneven ground.",
+      "th": "เข้าทางถนนสาย 1004 หรือเดินขึ้นจากจุดเริ่มเส้นทางพระหลังมหาวิทยาลัยเชียงใหม่ พื้นทางเดินไม่เรียบ",
+      "zh": "可从 1004 号公路转入，也可从清迈大学后方的僧侣步道上山。林间路面有高低差。"
+    },
+    "source": "https://en.wikipedia.org/wiki/Wat_Pha_Lat",
+    "photo": "Chiang_Mai_-_Wat_Pha_Lat_-_0001.jpg"
+  },
+  {
+    "slug": "doi-suthep-pui-national-park",
+    "name": {
+      "en": "Doi Suthep–Pui National Park",
+      "th": "อุทยานแห่งชาติดอยสุเทพ-ปุย",
+      "zh": "素贴—普依国家公园"
+    },
+    "area": "Suthep",
+    "operator": "กรมอุทยานแห่งชาติ สัตว์ป่า และพันธุ์พืช",
+    "visit": {
+      "en": "The park covers the forested ridge west of Chiang Mai. Pick a waterfall or a ridge stop for your first visit and check the access rules for that particular trail or gate.",
+      "th": "อุทยานครอบคลุมแนวเขาป่าทางตะวันตกของเชียงใหม่ เลือกเที่ยวน้ำตกหรือจุดบนสันเขาสำหรับครั้งแรก แล้วดูข้อกำหนดของเส้นทางหรือด่านที่จะเข้า",
+      "zh": "国家公园覆盖清迈西侧的森林山脊。初访可选一处瀑布或山脊景点，并按该入口查询通行规定。"
+    },
+    "transport": {
+      "en": "Follow Highway 1004 from the western edge of the city. Choose your destination before leaving because the park has several separate access points.",
+      "th": "ใช้ถนนสาย 1004 จากด้านตะวันตกของเมือง กำหนดจุดหมายก่อนออกเดินทางเพราะอุทยานมีทางเข้าหลายแห่ง",
+      "zh": "从清迈市区西缘走 1004 号公路。公园有多个入口，出发前先确定具体目的地。"
+    },
+    "source": "https://www.thainationalparks.com/doi-suthep-pui-national-park",
+    "photo": "Doisuthepnationalpark0408b.jpg"
+  },
+  {
+    "slug": "huay-kaew-waterfall",
+    "name": {
+      "en": "Huay Kaew Waterfall",
+      "th": "น้ำตกห้วยแก้ว",
+      "zh": "怀乔瀑布"
+    },
+    "area": "Suthep",
+    "operator": "กรมอุทยานแห่งชาติ สัตว์ป่า และพันธุ์พืช",
+    "visit": {
+      "en": "At the foot of the mountain, the stream drops over rock shelves. Walk in from the entrance near the zoo and take photos from the established path beside the falls.",
+      "th": "ลำห้วยไหลลงตามชั้นหินเชิงดอย เดินเข้าจากทางใกล้สวนสัตว์ แล้วถ่ายรูปจากทางเดินข้างน้ำตก",
+      "zh": "溪水从山脚的岩阶流下。由动物园附近的入口步行进入，在瀑布旁的现有步道上取景。"
+    },
+    "transport": {
+      "en": "Get off near the zoo and Kruba Srivichai Monument. Use the waterfall entrance and keep clear of wet rocks and fast water.",
+      "th": "ลงรถบริเวณสวนสัตว์และอนุสาวรีย์ครูบาศรีวิชัย ใช้ทางเข้าน้ำตกและหลีกเลี่ยงหินเปียกกับกระแสน้ำเชี่ยว",
+      "zh": "可在动物园和古巴诗威猜纪念碑一带下车，再步行至瀑布入口。避开湿滑岩石和急流。"
+    },
+    "source": "https://www.thainationalparks.com/doi-suthep-pui-national-park",
+    "photo": "Huay_Kaew_Waterfall_(49721143653).jpg"
+  },
+  {
+    "slug": "chiang-mai-zoo",
+    "name": {
+      "en": "Chiang Mai Zoo",
+      "th": "สวนสัตว์เชียงใหม่",
+      "zh": "清迈动物园"
+    },
+    "area": "Suthep",
+    "operator": "องค์การสวนสัตว์แห่งประเทศไทย",
+    "visit": {
+      "en": "The zoo occupies a hillside below Doi Suthep. Pick your priority exhibits from the entrance map and use the internal transport where available to limit uphill walking.",
+      "th": "สวนสัตว์ตั้งบนไหล่เขาด้านล่างดอยสุเทพ เลือกส่วนจัดแสดงจากแผนที่ตรงทางเข้า และใช้รถภายในเพื่อลดการเดินขึ้นเนิน",
+      "zh": "动物园位于素贴山下的坡地。入园先用导览图选出最想看的展区，善用园内交通减少爬坡。"
+    },
+    "transport": {
+      "en": "Ask for the main Chiang Mai Zoo entrance on Huay Kaew Road. Allow several hours if visiting more than one area.",
+      "th": "ลงที่ประตูหลักสวนสัตว์เชียงใหม่บนถนนห้วยแก้ว เผื่อเวลาหลายชั่วโมงหากต้องการชมหลายโซน",
+      "zh": "导航到怀乔路上的清迈动物园正门。想走多个展区，建议留出数小时。"
+    },
+    "source": "https://chiangmai.zoothailand.org/",
+    "photo": "Chiangmai-zoo01.jpg"
+  },
+  {
+    "slug": "wat-umong",
+    "name": {
+      "en": "Wat Umong",
+      "th": "วัดอุโมงค์ สวนพุทธธรรม",
+      "zh": "乌蒙寺"
+    },
+    "area": "Suthep",
+    "operator": "วัดอุโมงค์ สวนพุทธธรรม",
+    "visit": {
+      "en": "Enter the brick tunnels below the chedi and pause at the small shrines inside. Return outside to see how the mound conceals the passages, then walk toward the pond.",
+      "th": "เข้าอุโมงค์อิฐใต้เจดีย์และแวะสักการะตามช่องประดิษฐานพระ กลับออกมาดูเนินที่คลุมอุโมงค์ไว้ แล้วเดินต่อไปทางสระน้ำ",
+      "zh": "先走进佛塔下的砖砌隧道，沿途看小佛龛。回到地面观察隧道上方的土丘，再散步去池塘。"
+    },
+    "transport": {
+      "en": "Use a city taxi or songthaew and specify Suan Phutthatham on the west side of Chiang Mai. The tunnel interiors are dim.",
+      "th": "เรียกรถในเมืองและระบุสวนพุทธธรรมฝั่งตะวันตกของเชียงใหม่ ภายในอุโมงค์มีแสงน้อย",
+      "zh": "从城内乘出租车或双条车，目的地注明清迈西侧的 Suan Phutthatham。隧道内光线较暗。"
+    },
+    "source": "https://en.wikipedia.org/wiki/Wat_Umong",
+    "photo": "Wat_Umong_Suan_Phutthatham.jpg"
+  },
+  {
+    "slug": "wat-suan-dok",
+    "name": {
+      "en": "Wat Suan Dok",
+      "th": "วัดสวนดอก",
+      "zh": "松德寺"
+    },
+    "area": "Suthep",
+    "operator": "วัดสวนดอก พระอารามหลวง",
+    "visit": {
+      "en": "Start in the open courtyard and look for the contrast between the golden main chedi and the white funerary monuments of Chiang Mai’s former rulers. Continue toward the prayer hall.",
+      "th": "เริ่มที่ลานกว้าง ชมพระเจดีย์ประธานสีทองคู่กับกู่สีขาวของเจ้านายเชียงใหม่ แล้วเดินต่อไปยังพระวิหาร",
+      "zh": "从开阔庭院看金色主塔与白色墓塔群的对比。白塔纪念清迈旧时的王族，再顺路走向大殿。"
+    },
+    "transport": {
+      "en": "The entrance is on Suthep Road west of the old city. Pair it with Wat Umong on the same side of town.",
+      "th": "ทางเข้าอยู่บนถนนสุเทพทางตะวันตกของเมืองเก่า จัดเที่ยวคู่กับวัดอุโมงค์ที่อยู่ฝั่งเดียวกันได้",
+      "zh": "入口在古城西侧的素贴路，可与同在清迈西边的乌蒙寺安排在一起。"
+    },
+    "source": "https://en.wikipedia.org/wiki/Wat_Suan_Dok",
+    "photo": "Wat_Suan_Dok_2026_(325013).jpg"
+  },
+  {
+    "slug": "royal-park-rajapruek",
+    "name": {
+      "en": "Royal Park Rajapruek",
+      "th": "อุทยานหลวงราชพฤกษ์",
+      "zh": "拉查帕皇家公园"
+    },
+    "area": "Mae Hia",
+    "operator": "สถาบันวิจัยและพัฒนาพื้นที่สูง (องค์การมหาชน)",
+    "visit": {
+      "en": "Walk the main garden axis toward Ho Kham Luang, the Lanna-style pavilion. Save time for one side garden and photograph the pavilion from the long central approach.",
+      "th": "เดินตามแกนสวนหลักไปยังหอคำหลวงแบบล้านนา เผื่อเวลาแวะสวนด้านข้าง แล้วถ่ายรูปหอคำจากแนวทางเดินด้านหน้า",
+      "zh": "沿中央景观轴走向兰纳式皇家馆，留时间逛一座侧园，再从较长的正面步道给皇家馆取全景。"
+    },
+    "transport": {
+      "en": "Set your destination to the park entrance in Mae Hia on the southwest side of the city. It fits the same outing as the Night Safari with a separate ticket and entrance.",
+      "th": "ปักหมุดประตูอุทยานในตำบลแม่เหียะทางตะวันตกเฉียงใต้ของเมือง จัดเที่ยวร่วมกับไนท์ซาฟารีได้โดยใช้ทางเข้าและบัตรแยกกัน",
+      "zh": "导航至清迈西南侧湄希区的公园入口，可与夜间动物园安排在同一天，两处各有入口和门票。"
+    },
+    "source": "https://www.royalparkrajapruek.org/",
+    "photo": "Ho_Kum_Luang_(I).jpg"
+  },
+  {
+    "slug": "chiang-mai-night-safari",
+    "name": {
+      "en": "Chiang Mai Night Safari",
+      "th": "เชียงใหม่ไนท์ซาฟารี",
+      "zh": "清迈夜间动物园"
+    },
+    "area": "Nong Khwai, Hang Dong",
+    "operator": "องค์การบริหารไนท์ซาฟารี (องค์การมหาชน)",
+    "visit": {
+      "en": "Plan the visit around the tram sessions, then use the lakeside walking route if it is included in your visit. The walking route and the tram cover different ground.",
+      "th": "จัดเวลาให้ตรงกับรอบรถชมสัตว์ แล้วเดินรอบทะเลสาบหากอยู่ในแผนเที่ยว เส้นทางเดินและรถชมสัตว์ผ่านคนละพื้นที่",
+      "zh": "先按游览车的场次安排时间，有余裕再走湖畔步道。步道和游览车覆盖的是不同区域。"
+    },
+    "transport": {
+      "en": "Arrange a vehicle to the Night Safari entrance in Hang Dong and plan the return trip when booking, especially if leaving after dark.",
+      "th": "นัดรถไปประตูไนท์ซาฟารีในอำเภอหางดงและวางแผนรถขากลับไว้ด้วย โดยเฉพาะเมื่อออกหลังค่ำ",
+      "zh": "预约车辆前往杭东区夜间动物园入口。如果天黑后离园，订车时一起安排回程。"
+    },
+    "source": "https://www.pinkanakorn.or.th/contact/",
+    "photo": "Nitesafari03-thai.JPG"
+  }
+]
